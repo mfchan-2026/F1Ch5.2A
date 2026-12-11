@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>《魔法勇者：百分數增加試煉》 | Magic Hero: Percentage Increase Trial</title>
+  <title>《魔法勇者：百分數試煉》[增加篇] | Magic Hero: Percentage Trial [Increase]</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +103,7 @@
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -159,7 +159,7 @@
       position: absolute;
       top: 42px;
       right: 0;
-      width: min(540px, 94vw);
+      width: min(550px, 94vw);
       background: #ffffff;
       border: 2px solid #f59e0b;
       border-radius: 16px;
@@ -208,7 +208,7 @@
     }
 
     /* ==========================================================================
-       5. 戰鬥畫面 (Battle Screen - 四元素 2x2 平等面板 + 加大兩段式委託情報)
+       5. 戰鬥畫面 (Battle Screen - 左 60% 題目＋2×2面板＋舞台，右 40% 鍵盤)
        ========================================================================== */
     #battle-screen {
       flex-direction: row;
@@ -216,9 +216,9 @@
       align-items: stretch;
     }
 
-    /* 左側主戰區 (約 62%) */
+    /* 左側主戰區 (約 60%) */
     .battle-left-col {
-      flex: 1.78;
+      flex: 1.55;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -374,7 +374,7 @@
       letter-spacing: 0.2px;
     }
 
-    /* 雙段式增長比例條 (左段 100% 原值藍條 + 右段動態增加的值琥珀增長條) */
+    /* 雙段式增長比例條 (左側實心藍條＝原值 100% 基準 ＋ 右側琥珀色增長段＝增加的值) */
     .ratio-bar-section {
       display: flex;
       flex-direction: column;
@@ -404,8 +404,9 @@
     }
     .dual-ratio-track {
       width: 100%;
-      height: 9px;
+      height: 10px;
       background: #e2e8f0;
+      border: 1px solid #cbd5e1;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -419,7 +420,13 @@
     .ratio-seg-increase {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      background: repeating-linear-gradient(
+        45deg,
+        #f59e0b,
+        #f59e0b 5px,
+        #fbbf24 5px,
+        #fbbf24 10px
+      );
       border-left: 1.5px solid #ffffff;
       transition: width 0.25s ease;
     }
@@ -659,11 +666,11 @@
     }
 
     /* ==========================================================================
-       6. 右側區域：自訂虛擬鍵盤 (橫向頂部「輸入框＋確認按鈕」並排，絕不裁切底部)
+       6. 右側區域：自訂虛擬鍵盤 (約 40% 寬度，頂部並排「輸入框＋確認按鈕」)
        ========================================================================== */
     .battle-right-col {
-      flex: 1.08;
-      max-width: 445px;
+      flex: 1;
+      max-width: 455px;
       min-width: 305px;
       background: #1e293b;
       border: 2px solid #334155;
@@ -923,7 +930,7 @@
       }
     }
 
-    /* iPad 直向 (Portrait, max-width: 920px)：均衡填滿直向螢幕、放大舞台與觸控鍵盤 */
+    /* iPad 直向 (Portrait, max-width: 920px)：上下飽滿佈局，觸控按鍵高度 56px */
     @media (max-width: 920px) {
       #app-container {
         padding: 8px 12px 14px;
@@ -965,11 +972,11 @@
         gap: 8px;
       }
       .keypad-grid {
-        grid-template-rows: repeat(5, 50px);
+        grid-template-rows: repeat(5, 56px);
         gap: 7px;
       }
       .num-key {
-        font-size: 1.48rem;
+        font-size: 1.5rem;
       }
     }
   </style>
@@ -979,8 +986,8 @@
     <!-- 頂部全域功能列 -->
     <header class="top-utility-bar">
       <div class="brand-mini">
-        <span>⚔️ <span data-i18n="gameTitle">魔法勇者：百分數增加試煉</span></span>
-        <span class="brand-badge" data-i18n="editionBadge">四元素進階</span>
+        <span>⚔️ <span data-i18n="navTitle">魔法勇者：百分數試煉</span></span>
+        <span class="brand-badge" data-i18n="editionBadge">增加篇</span>
       </div>
 
       <div class="utility-actions">
@@ -998,7 +1005,7 @@
         </button>
       </div>
 
-      <!-- 公式提示折疊浮動卡片 (僅不限時練習版可用) -->
+      <!-- 公式提示折疊浮動卡片 (僅練習模式可用) -->
       <div class="formula-popover" id="formula-popover">
         <div class="flex justify-between items-center font-black text-amber-900 border-b border-amber-200 pb-1 text-sm">
           <span>🔮 <span data-i18n="formulasHeader">百分數增加四大元素魔法公式</span></span>
@@ -1014,23 +1021,23 @@
     <main id="start-screen" class="screen active">
       <div class="start-card">
         <div class="text-center">
-          <h1 class="text-2xl sm:text-3xl font-black text-indigo-700 tracking-wide" data-i18n="heroMainTitle">《魔法勇者：百分數增加試煉》</h1>
+          <h1 class="text-2xl sm:text-3xl font-black text-indigo-700 tracking-wide" data-i18n="heroMainTitle">《魔法勇者：百分數試煉》[增加篇]</h1>
           <p class="text-sm font-bold text-slate-500 mt-1" data-i18n="heroSubtitle">閱讀委託情報，自主釐清「原值、百分增加、增加的值、新值」四大元素關係，迎戰 10 關試煉魔物！</p>
         </div>
 
         <!-- 個人最佳成績徽章列 -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 flex items-center justify-between text-sm font-extrabold text-slate-700">
-            <span>⏱️ <span data-i18n="bestTimedLabel">限時挑戰最高分</span></span>
+            <span>⚡ <span data-i18n="bestTimedLabel">限時挑戰最高分</span></span>
             <span class="text-lg font-black text-indigo-600" id="best-timed-val">0</span>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 flex items-center justify-between text-sm font-extrabold text-slate-700">
-            <span>🧘 <span data-i18n="bestPracticeLabel">不限時練習最高分</span></span>
+            <span>🌱 <span data-i18n="bestPracticeLabel">練習模式最高分</span></span>
             <span class="text-lg font-black text-indigo-600" id="best-practice-val">0</span>
           </div>
         </div>
 
-        <!-- 四大元素魔法公式卡片 -->
+        <!-- 四大元素魔法公式卡片 (分兩行上下排列＋建立方程逆推) -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col gap-2">
           <div class="text-sm font-black text-slate-800 flex items-center gap-1.5">
             🔮 <span data-i18n="formulasHeader">百分數增加四大元素魔法公式</span>
@@ -1041,10 +1048,10 @@
         <!-- 雙模式分段切換器 -->
         <div class="grid grid-cols-2 bg-slate-200 p-1 rounded-2xl gap-1" role="tablist">
           <button type="button" class="mode-seg-btn active py-2 px-3 rounded-xl text-sm sm:text-base font-black text-indigo-700 bg-white shadow-sm cursor-pointer transition" id="seg-timed" onclick="selectMode('timed')">
-            ⏱️ <span data-i18n="modeTimed">限時挑戰版</span>
+            ⚡ <span data-i18n="modeTimed">限時挑戰模式</span>
           </button>
           <button type="button" class="mode-seg-btn py-2 px-3 rounded-xl text-sm sm:text-base font-black text-slate-700 bg-transparent cursor-pointer transition" id="seg-practice" onclick="selectMode('practice')">
-            🧘 <span data-i18n="modePractice">不限時練習版</span>
+            🌱 <span data-i18n="modePractice">練習模式</span>
           </button>
         </div>
 
@@ -1118,11 +1125,11 @@
             原值 × 百分增加% ＝ 增加的值 ｜ 原值 ＋ 增加的值 ＝ 新值
           </div>
 
-          <!-- 雙段式增長比例條 (第 1-6 關輔助理解；第 7-10 關鷹架漸撤) -->
+          <!-- 雙段式增長比例條 (左段實心藍條＝原值 100% 基準 ＋ 右段琥珀色增長段＝增加的值；第 7-10 關鷹架漸撤) -->
           <div class="ratio-bar-section">
             <div class="ratio-bar-meta">
-              <span id="ratio-bar-label">📏 增長倍率比例條（藍：原值 100% ＋ 橙：增加的值）</span>
-              <span class="over100-badge" id="over100-badge" data-i18n="over100Warn">🔥 增幅超過 100%（增加的值大於原值）</span>
+              <span id="ratio-bar-label">📏 雙段增長比例條（新值 ＝ 藍：原值 100% 基準 ＋ 琥珀色：增加的值）</span>
+              <span class="over100-badge" id="over100-badge" data-i18n="over100Warn">🔥 增幅突破 100%（增加的值大於原值）</span>
             </div>
             <div class="dual-ratio-track">
               <div class="ratio-seg-original" id="ratio-seg-original"></div>
@@ -1264,8 +1271,12 @@
          ======================================================================== -->
     <section id="result-screen" class="screen items-center justify-center py-1">
       <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl p-4 sm:p-6 flex flex-col items-center gap-3 text-center">
+        <div class="text-xs sm:text-sm font-black text-indigo-700 bg-indigo-50 border border-indigo-200 px-3.5 py-1 rounded-full" data-i18n="resultRecordHeader">
+          📜 《魔法勇者：百分數試煉》[增加篇] — 學習戰績紀錄卡
+        </div>
+
         <div class="flex flex-col items-center gap-1">
-          <div id="result-hero-svg" class="w-28 h-28"></div>
+          <div id="result-hero-svg" class="w-24 h-24"></div>
           <h2 class="text-2xl sm:text-3xl font-black tracking-wide" id="result-title">PERFECT CLEAR!</h2>
           <p class="text-xs sm:text-sm font-extrabold text-slate-600" id="result-subtitle"></p>
         </div>
@@ -1280,7 +1291,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="bg-white rounded-xl p-2 border border-slate-200">
               <div class="text-xs text-slate-500 font-bold" data-i18n="recModeLabel">挑戰模式</div>
-              <div class="text-sm sm:text-base font-black text-slate-900" id="rec-mode-val">⏱️ 限時挑戰</div>
+              <div class="text-sm sm:text-base font-black text-slate-900" id="rec-mode-val">⚡ 限時挑戰</div>
             </div>
             <div class="bg-white rounded-xl p-2 border border-slate-200">
               <div class="text-xs text-slate-500 font-bold" data-i18n="recScoreLabel">最終得分</div>
@@ -1425,16 +1436,17 @@
     };
 
     /* ==========================================================================
-       3. 雙語字典 (HKDSE 公開試標準設問，零問號 ?)
+       3. 雙語字典 (標題統一為《魔法勇者：百分數試煉》[增加篇]，零問號 ?)
        ========================================================================== */
     const I18N = {
       zh: {
-        gameTitle: '魔法勇者：百分數增加試煉',
-        editionBadge: '四元素進階',
-        heroMainTitle: '《魔法勇者：百分數增加試煉》',
+        navTitle: '魔法勇者：百分數試煉',
+        editionBadge: '增加篇',
+        heroMainTitle: '《魔法勇者：百分數試煉》[增加篇]',
         heroSubtitle: '閱讀委託情報，自主釐清「原值、百分增加、增加的值、新值」四大元素關係，迎戰 10 關試煉魔物！',
+        resultRecordHeader: '📜 《魔法勇者：百分數試煉》[增加篇] — 學習戰績紀錄卡',
         bestTimedLabel: '限時挑戰最高分',
-        bestPracticeLabel: '不限時練習最高分',
+        bestPracticeLabel: '練習模式最高分',
         formulasHeader: '百分數增加四大元素魔法公式',
         tagIncNew: '正向求值',
         tagPctInc: '求百分增加',
@@ -1451,13 +1463,13 @@
           </div>`,
         formulaOrigHTML: `
           <div class="flex flex-col gap-1 leading-snug">
-            <div>① 已知增加的值：設原值為 <i class="font-serif font-black text-indigo-700">x</i>，列方程 <span class="kw-nowrap font-black text-slate-900"><i class="font-serif">x</i> × 百分增加 = 增加的值</span></div>
-            <div>② 已知新值：設原值為 <i class="font-serif font-black text-indigo-700">x</i>，列方程 <span class="kw-nowrap font-black text-slate-900"><i class="font-serif">x</i> × (1 + 百分增加) = 新值</span></div>
+            <div>① 已知增加的值：設原值為 <i class="font-serif font-black text-indigo-700">x</i>，建立方程 <span class="kw-nowrap font-black text-slate-900"><i class="font-serif">x</i> × 百分增加 = 增加的值</span></div>
+            <div>② 已知新值：設原值為 <i class="font-serif font-black text-indigo-700">x</i>，建立方程 <span class="kw-nowrap font-black text-slate-900"><i class="font-serif">x</i> × (1 + 百分增加) = 新值</span></div>
           </div>`,
-        modeTimed: '限時挑戰版',
-        modePractice: '不限時練習版',
-        briefingTimed: '⏱️ <b>限時挑戰規則：</b>基礎底分 100 分，每題答對 +50 分；<b>每題限時 60 秒，若於 20 秒內極速答對額外觸發 +20 分速度加成</b>！自行判斷題幹中的兩個已知條件並推算餘下兩個未知數，填滿四格後確認送出（累計 5 次錯誤任務失敗，公式提示已鎖定）。',
-        briefingPractice: '🧘 <b>不限時練習規則：</b>取消倒數壓力，適合搭配計算機穩健拆解四元素關係（基礎底分 100 分 + 每題答對 +50 分，不設速度加成）。填滿「原值、百分增加、增加的值、新值」四格後即可確認送出，可隨時點擊「💡 公式提示」查閱公式。',
+        modeTimed: '限時挑戰模式',
+        modePractice: '練習模式',
+        briefingTimed: '⚡ <b>限時挑戰模式規則：</b>基礎底分 100 分，每題答對 +50 分；<b>每題限時 60 秒，若於 20 秒內極速答對額外觸發 +20 分速度加成</b>！自行判斷題幹中的兩個已知條件並推算餘下兩個未知數，填滿四格後確認送出（累計 5 次錯誤任務失敗，公式提示已鎖定）。',
+        briefingPractice: '🌱 <b>練習模式規則：</b>無時間限制，適合搭配計算機穩健拆解四元素關係（基礎底分 100 分 + 每題答對 +50 分，不設速度加成）。填滿「原值、百分增加、增加的值、新值」四格後即可確認送出，可隨時點擊「💡 公式提示」查閱公式。',
         startBtn: '進入遊戲',
         hintBtnText: '公式提示',
         homeBtnText: '返回主選單',
@@ -1471,8 +1483,8 @@
         labelIncrease: '增加的值 (Increase)',
         labelNewVal: '新值 (New Value)',
         formulaWatermark: '原值 × 百分增加% ＝ 增加的值 ｜ 原值 ＋ 增加的值 ＝ 新值',
-        over100Warn: '🔥 增幅超過 100%（增加的值大於原值）',
-        ratioActiveLabel: '📏 增長倍率比例條（藍：原值 100% ＋ 橙：增加的值）',
+        over100Warn: '🔥 增幅突破 100%（增加的值大於原值）',
+        ratioActiveLabel: '📏 雙段增長比例條（新值 ＝ 藍：原值 100% 基準 ＋ 琥珀色：增加的值）',
         ratioFadedLabel: '🛡️ 高階試煉（鷹架漸撤：送出答案後才揭曉增長比例條）',
         stageLabel: '關卡',
         scoreLabel: '得分',
@@ -1514,10 +1526,11 @@
         }
       },
       en: {
-        gameTitle: 'Magic Hero: Percentage Increase Trial',
-        editionBadge: '4-Element Pro',
-        heroMainTitle: 'Magic Hero: Percentage Increase Trial',
+        navTitle: 'Magic Hero: Percentage Trial',
+        editionBadge: 'Increase',
+        heroMainTitle: 'Magic Hero: Percentage Trial [Increase]',
         heroSubtitle: 'Read the quest brief, connect Original Value, Percentage Increase, Increase & New Value, and clear all 10 stages!',
+        resultRecordHeader: '📜 Magic Hero: Percentage Trial [Increase] — Battle Record Card',
         bestTimedLabel: 'Timed Mode Best',
         bestPracticeLabel: 'Practice Mode Best',
         formulasHeader: 'Four-Element Percentage Increase Formulas',
@@ -1540,9 +1553,9 @@
             <div>② Given New Value: Let <i class="font-serif font-black text-indigo-700">x</i> be the original value: <span class="kw-nowrap font-black text-slate-900"><i class="font-serif">x</i> × (1 + % Increase) = New Value</span></div>
           </div>`,
         modeTimed: 'Timed Challenge',
-        modePractice: 'Untimed Practice',
-        briefingTimed: '⏱️ <b>Timed Challenge Rules:</b> Base score 100 pts, +50 pts per hit. <b>60s per question; answer within 20s for a +20 pts Speed Bonus</b>! Extract the 2 given values, calculate the remaining 2 values to fill all 4 cards, and submit (5 mistakes = Mission Failed; hints locked).',
-        briefingPractice: '🧘 <b>Untimed Practice Rules:</b> No countdown pressure—ideal for practicing with a calculator (100 base pts + 50 pts per hit, no speed bonus). Fill all 4 cards (Original, % Increase, Increase, New Value) to submit, and use "💡 Formula Hint" anytime.',
+        modePractice: 'Practice Mode',
+        briefingTimed: '⚡ <b>Timed Challenge Rules:</b> Base score 100 pts, +50 pts per hit. <b>60s per question; answer within 20s for a +20 pts Speed Bonus</b>! Extract the 2 given values, calculate the remaining 2 values to fill all 4 cards, and submit (5 mistakes = Mission Failed; hints locked).',
+        briefingPractice: '🌱 <b>Practice Mode Rules:</b> No time limit—ideal for practicing with a calculator (100 base pts + 50 pts per hit, no speed bonus). Fill all 4 cards (Original, % Increase, Increase, New Value) to submit, and use "💡 Formula Hint" anytime.',
         startBtn: 'Start Game',
         hintBtnText: 'Formula Hint',
         homeBtnText: 'Quit',
@@ -1556,8 +1569,8 @@
         labelIncrease: 'Increase',
         labelNewVal: 'New Value',
         formulaWatermark: 'Original × % Increase ＝ Increase ｜ Original ＋ Increase ＝ New Value',
-        over100Warn: '🔥 Over 100% Increase (Increase > Original Value)',
-        ratioActiveLabel: '📏 Growth Multiplier Bar (Blue: Original 100% + Orange: Increase)',
+        over100Warn: '🔥 Over 100% Increase (Increase > Original)',
+        ratioActiveLabel: '📏 Growth Bar (New Value = Blue: Original 100% + Amber: Increase)',
         ratioFadedLabel: '🛡️ Advanced Trial (Scaffolding Faded: Revealed after Submit)',
         stageLabel: 'Stage',
         scoreLabel: 'Score',
@@ -1637,7 +1650,7 @@
         </svg>`
       },
       {
-        zh: '狂暴魔像（突破界限）', en: 'Overdrive Golem',
+        zh: '狂暴魔像（倍增覺醒）', en: 'Overdrive Golem',
         svg: `<svg viewBox="0 0 120 120">
           <rect x="24" y="26" width="72" height="74" rx="16" fill="#9a3412" stroke="#431407" stroke-width="4"/>
           <polygon points="32,26 44,8 56,26" fill="#facc15"/><polygon points="64,26 76,8 88,26" fill="#facc15"/>
@@ -1862,6 +1875,10 @@
 
     function applyLanguage() {
       document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : 'en';
+      document.title = state.lang === 'zh'
+        ? '《魔法勇者：百分數試煉》[增加篇] | Magic Hero: Percentage Trial [Increase]'
+        : 'Magic Hero: Percentage Trial [Increase] | 《魔法勇者：百分數試煉》[增加篇]';
+
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (typeof I18N[state.lang][key] === 'string') {
@@ -1910,13 +1927,13 @@
     }
 
     /* ==========================================================================
-       6. 精準 10 關課程進度題庫生成器 (首戰採用指定精準數值，答錯同型換乾淨新數)
+       6. 精準 10 關百分數增加題庫生成器 (首戰採用指定精準數值，答錯同型換乾淨新數)
        ========================================================================== */
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    // 首戰 10 關嚴格對應教學設計
+    // 首戰 10 關嚴格對應教學設計（百分數增加篇）
     const INITIAL_STAGE_PRESETS = {
       1: { modeType: 'orig_pct', masteryCat: 'forward', original: 100, pctInc: 20, increase: 20, newVal: 120 },
       2: { modeType: 'orig_pct', masteryCat: 'forward', original: 200, pctInc: 15, increase: 30, newVal: 230 },
@@ -1940,8 +1957,8 @@
       if (isRetry) {
         // 答錯重試：同關卡結構下生成乾淨可除盡的新數值，避免背答案
         const isOver100 = preset.modeType === 'orig_pct_over100';
-        const pctPool = isOver100 ? [110, 120, 125, 140, 150] : [10, 15, 20, 25, 30, 40, 50];
-        const origPool = [100, 120, 150, 160, 200, 240, 250, 300, 320, 400, 500];
+        const pctPool = isOver100 ? [110, 120, 130, 140, 150] : [10, 15, 20, 25, 30, 40, 50];
+        const origPool = [100, 120, 150, 160, 200, 240, 250, 300, 350, 400, 500];
 
         let guard = 0;
         while (guard < 80) {
@@ -1994,87 +2011,87 @@
       if (state.lang === 'zh') {
         switch (q.stageNum) {
           case 1:
-            conditionLine = `某魔法藥水瓶原來的魔力容量為 ${q.original} mL，經過精煉後魔力容量上調了 ${q.pctInc}%。`;
-            questionLine = `求魔力容量增加的數值（單位：mL）及精煉後的新容量。`;
+            conditionLine = `某魔法護盾原來的能量上限為 ${q.original} 點，經過聖光強化後能量上限上調了 ${q.pctInc}%。`;
+            questionLine = `求能量上限增加的數值（單位：點）及上調後的新能量上限。`;
             break;
           case 2:
-            conditionLine = `一件附魔護甲的原本售價為 ${q.original} 枚金幣，因應材料短缺，售價增長了 ${q.pctInc}%。`;
-            questionLine = `求該護甲售價增加的金額及調整後的新售價（單位：枚金幣）。`;
+            conditionLine = `一件精靈披風的原本售價為 ${q.original} 枚金幣，由於材料短缺，商會把售價上調了 ${q.pctInc}%。`;
+            questionLine = `求該披風售價增加的金額及調整後的新售價（單位：枚金幣）。`;
             break;
           case 3:
-            conditionLine = `勇者小隊去年的冒險積分原本為 ${q.original} 分，今年團員表現出色，積分較去年多出 ${q.pctInc}%。`;
-            questionLine = `求今年積分增加的數值及今年的新積分（單位：分）。`;
+            conditionLine = `某城鎮去年的冒險者人數原本為 ${q.original} 人，今年城鎮繁榮，人數較去年增加了 ${q.pctInc}%。`;
+            questionLine = `求今年冒險者增加的人數及今年的新冒險者總人數（單位：人）。`;
             break;
           case 4:
-            conditionLine = `某聖劍覺醒前的原始攻擊力為 ${q.original} 點，覺醒儀式使攻擊力大幅增長了 ${q.pctInc}%。`;
-            questionLine = `求攻擊力增加的數值及覺醒後的新攻擊力（單位：點）。`;
+            conditionLine = `某火龍王的基礎攻擊力為 ${q.original} 點，進入狂暴狀態後攻擊力大幅增長了 ${q.pctInc}%。`;
+            questionLine = `求攻擊力增加的數值及狂暴後的新攻擊力（單位：點）。`;
             break;
           case 5:
-            conditionLine = `魔法學院去年的學徒人數為 ${q.original} 名，今年新學期較去年多出 ${q.increase} 名學徒。`;
-            questionLine = `求學徒人數的百分增加及今年的新學徒總人數。`;
+            conditionLine = `魔法工坊上月生產法杖的成本為 ${q.original} 枚金幣，本月成本較上月多出了 ${q.increase} 枚金幣。`;
+            questionLine = `求生產成本的百分增加及本月的新生產成本（單位：枚金幣）。`;
             break;
           case 6:
-            conditionLine = `某公會倉庫的魔晶儲備由原本的 ${q.original} 顆增至 ${q.newVal} 顆。`;
-            questionLine = `求魔晶儲備增加的數值及增加百分數。`;
+            conditionLine = `某冒險小隊的物資儲備量由去年的 ${q.original} 箱增至今年的 ${q.newVal} 箱。`;
+            questionLine = `求物資儲備增加的箱數及增加百分數。`;
             break;
           case 7:
-            conditionLine = `某城鎮人口今年增長了 ${q.pctInc}%，即較去年增加了 ${q.increase} 名居民。`;
-            questionLine = `求該城鎮去年的原有人口及今年的新人口（單位：名）。`;
+            conditionLine = `某魔法藥水經過濃縮提煉後，藥效增加了 ${q.pctInc}%，即較原來多出了 ${q.increase} 點魔力值。`;
+            questionLine = `求該藥水原來的魔力值及提煉後的新魔力值（單位：點）。`;
             break;
           case 8:
-            conditionLine = `某商店將一批魔法卷軸的價格上調了 ${q.pctInc}%，每張卷軸的售價因此增加了 ${q.increase} 枚金幣。`;
-            questionLine = `求每張卷軸的原價及上調後的新售價（單位：枚金幣）。`;
+            conditionLine = `某商店將一批魔法水晶的售價上調了 ${q.pctInc}%，每顆水晶因此加價了 ${q.increase} 枚金幣。`;
+            questionLine = `求每顆水晶的原價及加價後的新售價（單位：枚金幣）。`;
             break;
           case 9:
-            conditionLine = `【守護領主試煉】在魔法酒館用餐需另加 ${q.pctInc}% 服務費，勇者連同服務費合共支付了 ${q.newVal} 枚金幣。`;
-            questionLine = `求未加服務費前的原價及服務費所增加的金額（單位：枚金幣）。`;
+            conditionLine = `【守護領主試煉】在魔法酒館用餐須另加 ${q.pctInc}% 服務費，勇者連同服務費合共支付了新帳單總額 ${q.newVal} 枚金幣。`;
+            questionLine = `求未加服務費前的原價及所增加的服務費金額（單位：枚金幣）。`;
             break;
           case 10:
-            conditionLine = `【最終首領決戰】魔龍王的護盾能量由原本的 ${q.original} 點暴增至 ${q.newVal} 點。`;
-            questionLine = `求護盾能量增加的數值及增加百分數。`;
+            conditionLine = `【最終首領決戰】魔龍王的暗黑魔力由原本的 ${q.original} 點暴增至 ${q.newVal} 點。`;
+            questionLine = `求暗黑魔力增加的數值及增加百分數。`;
             break;
         }
       } else {
         switch (q.stageNum) {
           case 1:
-            conditionLine = `The original capacity of a magic potion was ${q.original} mL, and after refinement its capacity increased by ${q.pctInc}%.`;
-            questionLine = `Find the increase in capacity (in mL) and the new capacity.`;
+            conditionLine = `The original energy cap of a magic shield was ${q.original} points, and after a holy blessing it increased by ${q.pctInc}%.`;
+            questionLine = `Find the increase in energy cap and the new energy cap.`;
             break;
           case 2:
-            conditionLine = `The original price of an enchanted armor was ${q.original} gold coins, and the price was raised by ${q.pctInc}%.`;
+            conditionLine = `The original price of an elven cloak was ${q.original} gold coins, and the guild raised its price by ${q.pctInc}%.`;
             questionLine = `Find the increase in price and the new price (in gold coins).`;
             break;
           case 3:
-            conditionLine = `A hero guild's original score last year was ${q.original} points, and this year's score is ${q.pctInc}% more than last year's.`;
-            questionLine = `Find the increase in score and the new score this year.`;
+            conditionLine = `The original number of adventurers last year was ${q.original}, and this year the number increased by ${q.pctInc}%.`;
+            questionLine = `Find the increase in adventurers and the new total number this year.`;
             break;
           case 4:
-            conditionLine = `The original attack power of a sacred sword was ${q.original} points, and awakening increased its attack by ${q.pctInc}%.`;
+            conditionLine = `The original attack power of a fire dragon was ${q.original} points, and in overdrive mode its attack increased by ${q.pctInc}%.`;
             questionLine = `Find the increase in attack power and the new attack power.`;
             break;
           case 5:
-            conditionLine = `A magic academy had ${q.original} apprentices last year, and this year there are ${q.increase} more apprentices than last year.`;
-            questionLine = `Find the percentage increase in apprentices and the new number of apprentices.`;
+            conditionLine = `The original production cost of a wand was ${q.original} gold coins last month, and this month the cost increased by ${q.increase} gold coins.`;
+            questionLine = `Find the percentage increase in cost and the new cost (in gold coins).`;
             break;
           case 6:
-            conditionLine = `The crystal reserve of a guild increased from ${q.original} crystals to ${q.newVal} crystals.`;
-            questionLine = `Find the increase in crystals and the percentage increase.`;
+            conditionLine = `The supply reserve of an adventure party increased from ${q.original} crates last year to ${q.newVal} crates this year.`;
+            questionLine = `Find the increase in crates and the percentage increase.`;
             break;
           case 7:
-            conditionLine = `The population of a town increased by ${q.pctInc}% this year, which means an increase of ${q.increase} residents.`;
-            questionLine = `Find the original population last year and the new population this year.`;
+            conditionLine = `After refinement, the potency of a magic potion increased by ${q.pctInc}%, which is an increase of ${q.increase} mana points.`;
+            questionLine = `Find the original potency and the new potency (in mana points).`;
             break;
           case 8:
-            conditionLine = `A shop raised the price of magic scrolls by ${q.pctInc}%, resulting in a price increase of ${q.increase} gold coins per scroll.`;
-            questionLine = `Find the original price and the new price per scroll (in gold coins).`;
+            conditionLine = `A shop raised the price of magic crystals by ${q.pctInc}%, resulting in a price increase of ${q.increase} gold coins per crystal.`;
+            questionLine = `Find the original price and the new price per crystal (in gold coins).`;
             break;
           case 9:
-            conditionLine = `[Boss Trial] A tavern adds a ${q.pctInc}% service charge to the bill, and a hero pays ${q.newVal} gold coins in total including the service charge.`;
-            questionLine = `Find the original bill before the service charge and the increase due to the service charge.`;
+            conditionLine = `[Boss Trial] A magic tavern adds a ${q.pctInc}% service charge, making the new total bill ${q.newVal} gold coins.`;
+            questionLine = `Find the original bill before the service charge and the increase in cost.`;
             break;
           case 10:
-            conditionLine = `[Final Boss Battle] The Dragon King's shield energy surged from ${q.original} units to ${q.newVal} units.`;
-            questionLine = `Find the increase in shield energy and the percentage increase.`;
+            conditionLine = `[Final Boss Battle] The Dragon King's dark mana surged from ${q.original} units to ${q.newVal} units.`;
+            questionLine = `Find the increase in dark mana and the percentage increase.`;
             break;
         }
       }
@@ -2402,7 +2419,7 @@
     }
 
     /* ==========================================================================
-       10. 雙段式增長比例條 (左段原值藍條 + 右段動態延伸增加的值琥珀增長條)
+       10. 雙段式增長比例條 (左段實心藍條＝原值 100% 基準 ＋ 右段琥珀色增長段＝增加的值)
        ========================================================================== */
     function updateDualGrowthBar(forceReveal) {
       const labelEl = document.getElementById('ratio-bar-label');
@@ -2425,19 +2442,19 @@
       const pctVal = parseFloat(state.slots.pctInc);
       const newVal = parseFloat(state.slots.newVal);
 
-      let ratio = 0; // 增加的值 / 原值
+      let incRatio = 0; // 增加的值 / 原值 (例如 0.2 或 1.2)
       if (!isNaN(oVal) && oVal > 0 && !isNaN(incVal) && incVal >= 0) {
-        ratio = incVal / oVal;
+        incRatio = incVal / oVal;
       } else if (!isNaN(oVal) && oVal > 0 && !isNaN(newVal) && newVal >= oVal) {
-        ratio = (newVal - oVal) / oVal;
+        incRatio = (newVal - oVal) / oVal;
       } else if (!isNaN(pctVal) && pctVal >= 0) {
-        ratio = pctVal / 100;
+        incRatio = pctVal / 100;
       }
 
-      if (!isNaN(oVal) && oVal > 0 || !isNaN(pctVal) && pctVal > 0) {
-        const totalUnits = 1 + Math.max(0, ratio);
+      if ((!isNaN(oVal) && oVal > 0) || (!isNaN(pctVal) && pctVal > 0)) {
+        const totalUnits = 1 + Math.min(2.5, Math.max(0, incRatio));
         const origWidthPct = (1 / totalUnits) * 100;
-        const incWidthPct = (Math.max(0, ratio) / totalUnits) * 100;
+        const incWidthPct = 100 - origWidthPct;
         segOrig.style.width = `${origWidthPct}%`;
         segInc.style.width = `${incWidthPct}%`;
       } else {
@@ -2445,15 +2462,15 @@
         segInc.style.width = '0%';
       }
 
-      warnEl.classList.toggle('visible', ratio > 1.0001);
+      warnEl.classList.toggle('visible', incRatio > 1.0001);
     }
 
     /* ==========================================================================
-       11. 四步精準階梯錯因診斷系統
+       11. 四步精準階梯錯因診斷系統（百分數增加專屬）
            層級一：格式誤會防呆（不扣血）
            層級二：讀題已知條件位置錯誤（扣血 20%）
-           層級三：經典迷思偵測（第 9 關 240×0.8=192 倒扣迷思、忘記減 100% 迷思、原值+增加≠新值內部矛盾）
-           層級四：未知目標計算有誤（高對比上下直式分數推導）
+           層級三：經典迷思偵測（第 9 關 240 × 0.8 = 192 倒扣迷思、第 4/10 關忘記減去 100%、直接相加百分數數字、原值 + 增加的值 ≠ 新值）
+           層級四：未知目標計算有誤（高對比上下直式分數與建立方程推導）
        ========================================================================== */
     function submitAnswer() {
       if (state.isLocked) return;
@@ -2467,8 +2484,8 @@
       const uInc = parseFloat(state.slots.increase);
       const uNew = parseFloat(state.slots.newVal);
 
-      // 層級一（格式誤會防呆，不扣血）：百分增加欄誤填小數（例如 20% 填成 0.2，或 120% 填成 1.2）
-      if (!isNaN(uPct) && uPct > 0 && uPct < 3 && Math.abs(uPct * 100 - q.pctInc) < 0.001) {
+      // 層級一（格式誤會防呆，不扣血）：百分增加欄誤填小數（例如 20% 填成 0.2）
+      if (!isNaN(uPct) && uPct > 0 && uPct < 2 && Math.abs(uPct * 100 - q.pctInc) < 0.001) {
         showFormatReminderModal(uPct, q.pctInc);
         return;
       }
@@ -2643,9 +2660,9 @@
       // 檢測層級二：題目給的兩個已知數是否皆填入正確格子
       const isKnownCorrect = !isTimeout && q.knownKeys.every(k => Math.abs(userMap[k] - q[k]) < 0.001);
 
-      // 檢測層級三（經典迷思偵測）
-      const isReverseMultiplyTrap = !isTimeout && q.modeType === 'pct_new' && Math.abs(uOrig - q.newVal * (1 - q.pctInc / 100)) < 0.01;
-      const isForgetMinus100Trap = !isTimeout && (Math.abs(uPct - (100 + q.pctInc)) < 0.01);
+      // 檢測層級三（百分數增加專屬經典迷思偵測）
+      const isReverseSubMultiplyTrap = !isTimeout && q.modeType === 'pct_new' && Math.abs(uOrig - q.newVal * (1 - q.pctInc / 100)) < 0.01;
+      const isForgotSubtract100Trap = !isTimeout && (q.modeType === 'orig_new' || q.modeType === 'orig_inc') && Math.abs(uPct - (100 + q.pctInc)) < 0.01;
       const isAddDirectTrap = !isTimeout && (q.modeType === 'orig_pct' || q.modeType === 'orig_pct_over100') && Math.abs(uNew - (q.original + q.pctInc)) < 0.01;
       const isInconsistentAdd = !isTimeout && isKnownCorrect && Math.abs((uOrig + uInc) - uNew) > 0.01;
 
@@ -2657,14 +2674,14 @@
           tipEl.textContent = '💡 讀題技巧：找出變化前的基準數值填入【原值】，變化後的最終數值填入【新值】，兩者相差則是【增加的值】！';
         } else {
           detailEl.innerHTML = `<b>Reading Diagnostic: The two given values from the brief were not placed in their exact slots!</b><br><span class="text-sm text-slate-600">(Correct 4 elements: Original = <b>${q.original}</b>, % Increase = <b>${q.pctInc}%</b>, Increase = <b>${q.increase}</b>, New Value = <b>${q.newVal}</b>)</span>`;
-          tipEl.textContent = '💡 Reading Tip: Put the starting baseline value into [Original Value], the final value into [New Value], and their difference into [Increase]!';
+          tipEl.textContent = '💡 Reading Tip: Put the starting baseline value into [Original Value], the final increased value into [New Value], and their difference into [Increase]!';
         }
-      } else if (isReverseMultiplyTrap) {
-        // 層級三 A：第 9 關逆推迷思（用新值 × (1 - r%) 倒扣）→ 引導建立方程求解
+      } else if (isReverseSubMultiplyTrap) {
+        // 層級三 A：第 9 關逆推迷思（誤用 新值 × (1 - r%) = 192 倒扣）→ 引導設原值為 x 建立方程求解
         titleTextEl.textContent = t('errorDialogMythTitle');
         const multStr = (1 + q.pctInc / 100).toFixed(2).replace(/\.00$/, '');
         if (state.lang === 'zh') {
-          detailEl.innerHTML = `<b>迷思警示：你使用了「新值 × (1 − ${q.pctInc}%) = ${uOrig}」倒扣！</b><br>因為 ${q.pctInc}% 是基於「原值」計算，應<b>設原值為 <i class="font-serif">x</i> 建立方程</b>求解：
+          detailEl.innerHTML = `<b>迷思警示：你使用了「新值 × (1 − ${q.pctInc}%) = ${uOrig}」倒扣！</b><br>因為 ${q.pctInc}% 是基於「原值」計算而非「新值」，應<b>設原值為 <i class="font-serif">x</i> 建立方程</b>求解：
             <div class="mt-1.5 text-sm text-slate-800 bg-white/80 rounded-lg px-2.5 py-1.5 border border-rose-200">
               設原值為 <i class="font-serif">x</i>：<br>
               <i class="font-serif">x</i> × (1 + ${q.pctInc}%) = ${q.newVal} &nbsp;⇒&nbsp; ${multStr}<i class="font-serif">x</i> = ${q.newVal}
@@ -2680,15 +2697,15 @@
             ${buildVerticalFractionHTML(q.newVal, multStr, '', `<i class="font-serif">x</i> = ${q.original}`)}`;
           tipEl.textContent = `💡 Equation Tip: Let x be the original value: x × (1 + ${q.pctInc}%) = ${q.newVal}, so x = ${q.newVal} ÷ ${multStr} = ${q.original}!`;
         }
-      } else if (isForgetMinus100Trap) {
-        // 層級三 B：忘記減去原本 100% 迷思
+      } else if (isForgotSubtract100Trap) {
+        // 層級三 B：把「新值佔原值的百分數（如 120%）」誤當成「百分增加（20%）」
         titleTextEl.textContent = t('errorDialogMythTitle');
         if (state.lang === 'zh') {
-          detailEl.innerHTML = `<b>迷思警示：「${uPct}%」是『新值佔原值的百分數』，並非『百分增加』！</b><br>必須減去原本的 100%（或先用新值減原值求增加的值 ${q.increase}，再除以原值）：
+          detailEl.innerHTML = `<b>迷思警示：「${uPct}%」是『新值佔原值的百分數』，忘記減去原本的 100%！</b><br>必須先求出「增加的值（新值 − 原值 = ${q.increase}）」，再除以原值：
             ${buildVerticalFractionHTML(q.increase, q.original, '× 100%', `${q.pctInc}%`)}`;
           tipEl.textContent = `💡 記憶口訣：百分增加的分子永遠是「增加的值（新值 − 原值 = ${q.increase}）」，而不是直接用新值 ${q.newVal} 除以原值喔！`;
         } else {
-          detailEl.innerHTML = `<b>Trap Alert: "${uPct}%" is New Value as a percentage of Original, NOT Percentage Increase!</b><br>Subtract 100% (or divide Increase ${q.increase} by Original ${q.original}):
+          detailEl.innerHTML = `<b>Trap Alert: "${uPct}%" is New Value as a percentage of Original—you forgot to subtract 100%!</b><br>Divide the Increase (${q.newVal} − ${q.original} = ${q.increase}) by Original Value:
             ${buildVerticalFractionHTML(q.increase, q.original, '× 100%', `${q.pctInc}%`)}`;
           tipEl.textContent = `💡 Key Rule: The numerator for % Increase is always the Increase (${q.newVal} − ${q.original} = ${q.increase}), not the New Value!`;
         }
@@ -2715,7 +2732,7 @@
           tipEl.textContent = '💡 Self-Check Tip: Before submitting, verify that Original + Increase = New Value!';
         }
       } else {
-        // 層級四：已知數拆解正確，計算未知目標有誤（高對比上下直式分數）
+        // 層級四：已知數拆解正確，計算未知目標有誤（高對比上下直式分數＋設 x 建立方程）
         titleTextEl.textContent = t('errorDialogTitle');
         const prefix = isTimeout
           ? (state.lang === 'zh' ? `${t('timeoutMsg')}<br>` : `${t('timeoutMsg')}<br>`)
@@ -2736,7 +2753,7 @@
               ${buildVerticalFractionHTML(q.increase, decPct, '', `<i class="font-serif">x</i> = ${q.original}`)}<br>2. <b>新值 = 原值 + 增加的值</b> = ${q.original} + ${q.increase} = <b>${q.newVal}</b>`;
             tipEl.textContent = `💡 方程求解提示：設原值為 x，列出「x × ${q.pctInc}% = ${q.increase}」，移項兩邊同除以 ${decPct} 即可求得原值 x = ${q.original}！`;
           } else {
-            // pct_new (第 9 關逆推原值：建立方程求解)
+            // pct_new (第 9 關 Boss 戰逆推原值：建立方程求解)
             const multiplierStr = (1 + q.pctInc / 100).toFixed(2).replace(/\.00$/, '');
             detailEl.innerHTML = `${prefix}1. <b>設原值為 <i class="font-serif">x</i>，建立方程求解</b>：<br>
               <span class="text-sm text-slate-800">設原值為 <i class="font-serif">x</i>： &nbsp;<i class="font-serif">x</i> × (1 + ${q.pctInc}%) = ${q.newVal} &nbsp;⇒&nbsp; ${multiplierStr}<i class="font-serif">x</i> = ${q.newVal}</span>
@@ -2746,7 +2763,7 @@
         } else {
           if (q.modeType === 'orig_pct' || q.modeType === 'orig_pct_over100') {
             detailEl.innerHTML = `${prefix}1. <b>Increase = Original × % Increase</b> = ${q.original} × ${q.pctInc}% = <b>${q.increase}</b><br>2. <b>New Value = Original + Increase</b> = ${q.original} + ${q.increase} = <b>${q.newVal}</b>`;
-            tipEl.textContent = '💡 Calculator Tip: Multiply Original by % Increase first, then add Original to get New Value!';
+            tipEl.textContent = '💡 Calculator Tip: Multiply Original by % Increase first, then add to Original to get New Value!';
           } else if (q.modeType === 'orig_inc' || q.modeType === 'orig_new') {
             detailEl.innerHTML = `${prefix}1. <b>Increase = New Value − Original</b> = ${q.newVal} − ${q.original} = <b>${q.increase}</b><br>2. <b>% Increase = Increase ÷ Original × 100%</b>:
               ${buildVerticalFractionHTML(q.increase, q.original, '× 100%', `${q.pctInc}%`)}`;
@@ -2886,8 +2903,8 @@
       }
 
       document.getElementById('rec-mode-val').textContent = state.mode === 'timed'
-        ? `⏱️ ${t('modeTimed')}`
-        : `🧘 ${t('modePractice')}`;
+        ? `⚡ ${t('modeTimed')}`
+        : `🌱 ${t('modePractice')}`;
       document.getElementById('rec-score-val').textContent = state.score;
       document.getElementById('rec-time-val').textContent = state.finalTimeStr || '00:00';
       document.getElementById('rec-combo-val').textContent = state.maxCombo;
